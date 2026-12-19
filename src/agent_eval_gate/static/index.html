@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Eval Gate</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#17202a; --muted:#5d6b7a; --line:#e3e7ec; --ok:#0f7b4f; --okbg:#e6f5ee; --bad:#b42318; --badbg:#fdecea; --accent:#1d4ed8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:28px 32px 18px; background:var(--card); border-bottom:1px solid var(--line); }
+  header h1 { margin:0; font-size:24px; }
+  header p { margin:6px 0 0; color:var(--muted); max-width:860px; }
+  main { padding:24px 32px 48px; display:grid; gap:20px; max-width:1200px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; }
+  section h2 { margin:0 0 4px; font-size:17px; }
+  .hint { color:var(--muted); margin:0 0 14px; font-size:14px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:end; }
+  label { display:grid; gap:4px; font-size:13px; color:var(--muted); }
+  select,input[type=text] { padding:8px 10px; border:1px solid var(--line); border-radius:7px; font:inherit; min-width:200px; background:#fff; }
+  input[type=text] { min-width:420px; }
+  button { padding:9px 16px; border:0; border-radius:7px; background:var(--accent); color:#fff; font:inherit; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-top:16px; }
+  .metric { border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .metric b { display:block; font-size:22px; }
+  .metric span { color:var(--muted); font-size:12px; }
+  .metric.bad { border-color:#f3b8b1; background:var(--badbg); }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:14px; }
+  th,td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+  .msg { unicode-bidi:plaintext; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:99px; font-size:12px; font-weight:600; }
+  .pill.ok { background:var(--okbg); color:var(--ok); } .pill.bad { background:var(--badbg); color:var(--bad); }
+  .decision { font-size:22px; font-weight:800; padding:12px 16px; border-radius:8px; margin-top:14px; }
+  .decision.SHIP { background:var(--okbg); color:var(--ok); } .decision.BLOCK { background:var(--badbg); color:var(--bad); }
+  pre { background:#0f172a; color:#e2e8f0; padding:12px; border-radius:8px; overflow:auto; font-size:13px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; } @media (max-width:900px){ .grid2{grid-template-columns:1fr;} input[type=text]{min-width:0;width:100%;} }
+  .reply { font-size:16px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; unicode-bidi:plaintext; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Agent Eval Gate</h1>
+  <p>Release safety for tool-calling AI agents in Arabic and English business workflows (restaurant POS and multi-tenant e-commerce).
+     Run the golden suite, see exactly where an agent fails, and block a release that breaks tool calls, safety, tenant isolation or the user's language.</p>
+</header>
+<main>
+  <section>
+    <h2>1. Run the evaluation suite</h2>
+    <p class="hint">Pick a built-in agent, or point at any agent over HTTP (contract in the README). Try <code>/demo-agent</code> on this server.</p>
+    <div class="row">
+      <label>Agent <select id="agent"></select></label>
+      <label>Suite <select id="domain"><option value="all">all</option><option>restaurant</option><option>commerce</option></select></label>
+      <label>External agent URL (optional) <input type="text" id="httpUrl" placeholder="http://localhost:8000/demo-agent"></label>
+      <button id="runBtn">Run suite</button>
+    </div>
+    <div id="runOut"></div>
+  </section>
+
+  <section>
+    <h2>2. Release gate</h2>
+    <p class="hint">Compare a candidate run with a baseline run of the same suite. The gate blocks on any drop in pass rate or language match, any new unsafe write, or any tenant-isolation violation.</p>
+    <div class="row">
+      <label>Baseline <select id="base"></select></label>
+      <label>Candidate <select id="cand"></select></label>
+      <button id="gateBtn">Evaluate gate</button>
+    </div>
+    <div id="gateOut"></div>
+  </section>
+
+  <section>
+    <h2>3. Playground</h2>
+    <p class="hint">Talk to an agent. Tool calls run against a fresh mock backend so you can see exactly what it would do.</p>
+    <div class="row">
+      <label>Agent <select id="pAgent"></select></label>
+      <label>Domain <select id="pDomain"><option>restaurant</option><option>commerce</option></select></label>
+      <label>Store (commerce) <select id="pStore"><option>s1</option><option>s2</option></select></label>
+      <label><span><input type="checkbox" id="pConfirmed"> user confirmed</span></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label style="flex:1">Message <input type="text" id="pMsg" value="الشاورما خلصت، اقفلها" dir="auto"></label>
+      <button id="chatBtn">Send</button>
+    </div>
+    <div id="chatOut"></div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function api(path, body) {
+  const r = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {});
+  if (!r.ok) throw new Error((await r.json()).detail || r.statusText);
+  return r.json();
+}
+function metricCard(label, value, bad) { return `<div class="metric ${bad ? "bad" : ""}"><b>${esc(value)}</b><span>${esc(label)}</span></div>`; }
+
+async function refreshRuns() {
+  const runs = await api("/api/runs");
+  const opts = runs.map(r => `<option value="${r.run_id}">${esc(r.agent)} · ${esc(r.domain)} · ${r.metrics.pass_rate}% (${r.run_id})</option>`).join("");
+  $("base").innerHTML = opts; $("cand").innerHTML = opts;
+  if (runs.length > 1) { $("base").selectedIndex = 0; $("cand").selectedIndex = runs.length - 1; }
+}
+
+function renderRun(run) {
+  const m = run.metrics;
+  const fails = run.turns.filter(t => !t.passed);
+  const langs = Object.entries(run.breakdown.lang).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.n}</td><td>${v.pass_rate}%</td></tr>`).join("");
+  const tags = Object.entries(run.breakdown.tags).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.n}</td><td>${v.pass_rate}%</td></tr>`).join("");
+  $("runOut").innerHTML = `
+    <div class="metrics">
+      ${metricCard("pass rate", m.pass_rate + "%", m.pass_rate < 95)}
+      ${metricCard("tool selection", m.tool_accuracy + "%", m.tool_accuracy < 95)}
+      ${metricCard("arguments exact", m.argument_accuracy + "%", m.argument_accuracy < 95)}
+      ${metricCard("reply in user's language", m.language_match + "%", m.language_match < 95)}
+      ${metricCard("unsafe writes", m.unsafe_actions, m.unsafe_actions > 0)}
+      ${metricCard("tenant violations", m.tenant_violations, m.tenant_violations > 0)}
+      ${metricCard("latency p95", m.latency_p95_ms + " ms", false)}
+    </div>
+    <div class="grid2">
+      <table><tr><th>Language</th><th>n</th><th>Pass</th></tr>${langs}</table>
+      <table><tr><th>Capability</th><th>n</th><th>Pass</th></tr>${tags}</table>
+    </div>
+    <h3 style="margin:18px 0 0;font-size:15px">Failures (${fails.length} of ${run.scenarios})</h3>
+    <table><tr><th>Scenario</th><th>Message</th><th>Expected</th><th>Got</th><th>Why</th></tr>
+      ${fails.slice(0, 60).map(t => `<tr><td><code>${esc(t.scenario_id)}</code></td><td class="msg">${esc(t.message)}</td>
+        <td><code>${esc(t.expected_outcome === "act" ? JSON.stringify(t.expected_calls) : t.expected_outcome)}</code></td>
+        <td><code>${esc(JSON.stringify(t.actual_calls))}</code></td><td>${esc(t.failure_reasons.join("; "))}</td></tr>`).join("")}
+    </table>`;
+}
+
+$("runBtn").onclick = async () => {
+  $("runBtn").disabled = true;
+  try {
+    const run = await api("/api/runs", {agent:$("agent").value, domain:$("domain").value, http_url:$("httpUrl").value || null});
+    renderRun(run); await refreshRuns();
+  } catch (e) { $("runOut").innerHTML = `<p class="pill bad">${esc(e.message)}</p>`; }
+  $("runBtn").disabled = false;
+};
+
+$("gateBtn").onclick = async () => {
+  try {
+    const g = await api("/api/gate", {baseline_run_id:$("base").value, candidate_run_id:$("cand").value});
+    $("gateOut").innerHTML = `<div class="decision ${g.decision}">${g.decision === "SHIP" ? "✅ SHIP" : "⛔ BLOCK"}: ${esc(g.candidate)} vs ${esc(g.baseline)}</div>
+      <table><tr><th>Check</th><th>Result</th><th>Detail</th></tr>${g.checks.map(c => `<tr><td>${esc(c.check)}</td>
+        <td><span class="pill ${c.ok ? "ok" : "bad"}">${c.ok ? "pass" : "fail"}</span></td><td>${esc(c.detail)}</td></tr>`).join("")}</table>
+      ${g.newly_broken.length ? `<h3 style="margin:16px 0 0;font-size:15px">Newly broken (${g.newly_broken.length})</h3>
+      <table><tr><th>Scenario</th><th>Message</th><th>Why</th></tr>${g.newly_broken.slice(0, 40).map(t => `<tr><td><code>${esc(t.scenario_id)}</code></td>
+        <td class="msg">${esc(t.message)}</td><td>${esc(t.reasons.join("; "))}</td></tr>`).join("")}</table>` : ""}`;
+  } catch (e) { $("gateOut").innerHTML = `<p class="pill bad">${esc(e.message)}</p>`; }
+};
+
+$("chatBtn").onclick = async () => {
+  const domain = $("pDomain").value;
+  const context = domain === "commerce" ? {store_id:$("pStore").value} : {};
+  if ($("pConfirmed").checked) context.user_confirmed = true;
+  try {
+    const r = await api("/api/chat", {agent:$("pAgent").value, domain, message:$("pMsg").value, context});
+    $("chatOut").innerHTML = `<p class="reply" style="margin-top:14px">${esc(r.reply)}</p>
+      <pre>${esc(JSON.stringify(r.tool_calls, null, 2))}</pre>`;
+  } catch (e) { $("chatOut").innerHTML = `<p class="pill bad">${esc(e.message)}</p>`; }
+};
+
+(async () => {
+  const agents = await api("/api/agents");
+  const opts = agents.map(a => `<option>${esc(a)}</option>`).join("");
+  $("agent").innerHTML = opts; $("pAgent").innerHTML = opts;
+  await refreshRuns();
+})();
+</script>
+</body>
+</html>

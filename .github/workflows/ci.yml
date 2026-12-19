@@ -1,0 +1,18 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test-and-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - run: uv run pytest -q
+      - name: Evaluate baseline and candidate
+        run: |
+          uv run agent-eval-gate run --agent reference-v1 --out baseline.json
+          uv run agent-eval-gate run --agent ${CANDIDATE:-reference-v1} --out candidate.json --markdown run.md
+      - name: Release gate (fails the build on BLOCK)
+        run: uv run agent-eval-gate gate baseline.json candidate.json --markdown gate.md
+      - if: always()
+        run: cat run.md gate.md >> "$GITHUB_STEP_SUMMARY" || true

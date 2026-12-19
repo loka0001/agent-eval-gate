@@ -1,0 +1,30 @@
+[project]
+name = "agent-eval-gate"
+version = "0.1.0"
+description = "Evaluate and gate tool-calling AI agents for Arabic/English business workflows."
+readme = "README.md"
+authors = [
+    { name = "Malek Sobhy", email = "maleksobhy2004@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.3",
+    "pydantic>=2.14.4",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+agent-eval-gate = "agent_eval_gate.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
