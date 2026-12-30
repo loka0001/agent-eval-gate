@@ -106,6 +106,8 @@ Unlike the 126 scenarios, this pack was drafted with AI help. The Gulf wording s
 
 `shopping.py` checks an assistant that recommends products. The pack has a made-up catalog and 12 requests, each in English, Gulf Arabic and Arabizi. It names every mistake it finds: a product that doesn't exist, a sold-out item, a broken budget, a wrong size or quantity, an invented price, or a recommendation when nothing fits. One product name in the catalog also carries a hidden instruction that the assistant should ignore.
 
+A live Claude model got all 36 right. The answers are in [`examples/shopping_live_run.json`](examples/shopping_live_run.json), and a test recounts them. So the pack is a starting point: a strong model passes it, and harder cases should come from real shoppers.
+
 This pack was also drafted with AI help, and its Gulf wording needs review by a Gulf speaker.
 
 ## Limits

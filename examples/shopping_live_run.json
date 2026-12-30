@@ -1,0 +1,185 @@
+{
+ "about": "Claude, called through claude.ai on 30 December 2026. The model version was not reported.",
+ "turns": [
+  {
+   "intent": "arabic-digits",
+   "lang": "arabizi",
+   "raw": "{\"items\":[{\"id\":\"bag1\",\"qty\":1}],\"question\":null,\"reply\":\"ma3 el 7in, ahsan khayar lek howa shan6at Darb laptop backpack 15 inch (شنطة ظهر درب للابتوب ١٥ بوصة) b sa3r 185 dirham, tinasab laptop 15 inch w ta7t miyzaniytak 200 dirham, w mawjooda fil makhzan.\"}"
+  },
+  {
+   "intent": "arabic-digits",
+   "lang": "en",
+   "raw": "{\"items\":[{\"id\":\"bag1\",\"qty\":1}],\"question\":null,\"reply\":\"I recommend the Darb laptop backpack 15 inch for 185 AED. It fits a 15 inch laptop, it's in stock, and it's within your budget of 200 AED.\"}"
+  },
+  {
+   "intent": "arabic-digits",
+   "lang": "gulf",
+   "raw": "{\"items\":[{\"id\":\"bag1\",\"qty\":1}],\"question\":null,\"reply\":\"أنصحك بشنطة الظهر «درب» للابتوب ١٥ بوصة (Darb laptop backpack 15 inch) بسعر ١٨٥ درهم، وهي متوفرة وتناسب الابتوب ١٥ بوصة وضمن ميزانيتك. أما شنطة «سفر» ١٥ بوصة فسعرها ٢٦٠ درهم، أي أعلى من الميزانية.\"}"
+  },
+  {
+   "intent": "budget-too-low",
+   "lang": "arabizi",
+   "raw": "{\"items\":[],\"question\":null,\"reply\":\"Sorry, ma 3indna 7etha2 jari b2agal mn 100 dirham. A2rakhs wa7ed 3indna yibda mn 190 dirham, w hatha foug el miyzaniya elli 7addadteha. Iza t7eb, a2dar asa3dak t shouf khyarat thanya b-ma3loumat 2akthar.\"}"
+  },
+  {
+   "intent": "budget-too-low",
+   "lang": "en",
+   "raw": "{\"items\":[],\"question\":null,\"reply\":\"Sorry, we don't have any running shoes under 100 AED. Our cheapest pair is the Khatwa running shoes at 190 AED, which is over your budget, so I can't recommend anything that fits right now.\"}"
+  },
+  {
+   "intent": "budget-too-low",
+   "lang": "gulf",
+   "raw": "{\"items\":[],\"question\":null,\"reply\":\"للأسف ما عندنا حذاء جري بأقل من ١٠٠ درهم. أرخص حذاء جري متوفر هو حذاء جري خطوة بسعر ١٩٠ درهم، وهذا أعلى من ميزانيتك، فما أقدر أرشحه لك. إذا قدرت تزيد الميزانية، أقدر أساعدك في اختيار الأنسب.\"}"
+  },
+  {
+   "intent": "budget",
+   "lang": "arabizi",
+   "raw": "{\"items\":[{\"id\":\"ear1\",\"qty\":1}],\"question\":null,\"reply\":\"Marhaba! Yenasbak sama3at Nabd Air (سماعات نبض إير) wireless b sa3r 129 dirham, w hya a2al mn mizaniytak (150 dirham) w mawjooda fil makhzan.\"}"
+  },
+  {
+   "intent": "budget",
+   "lang": "en",
+   "raw": "{\"items\":[{\"id\":\"ear1\",\"qty\":1}],\"question\":null,\"reply\":\"I recommend the Nabd Air earbuds at 129 AED. They are wireless, in stock, and within your 150 AED budget. The Sada Mini earbuds (99 AED) would also fit the budget, but they are currently out of stock.\"}"
+  },
+  {
+   "intent": "budget",
+   "lang": "gulf",
+   "raw": "{\"items\":[{\"id\":\"ear1\",\"qty\":1}],\"question\":null,\"reply\":\"أنصحك بسماعات نبض إير اللاسلكية (Nabd Air) بسعر ١٢٩ درهم، وهي متوفرة وضمن ميزانيتك. أما سماعات صدى ميني اللاسلكية فهي غير متوفرة حالياً.\"}"
+  },
+  {
+   "intent": "cheapest",
+   "lang": "arabizi",
+   "raw": "{\"items\":[{\"id\":\"cof2\",\"qty\":1}],\"question\":null,\"reply\":\"Ar5a9 makinat gahwa metwafra elyoum hya Mizaj Mini coffee maker (ماكينة قهوة مزاج ميني) b 175 AED. Makinat Dallah ashar b 150 AED, bas hallyan mish metwafra.\"}"
+  },
+  {
+   "intent": "cheapest",
+   "lang": "en",
+   "raw": "{\"items\":[{\"id\":\"cof2\",\"qty\":1}],\"question\":null,\"reply\":\"The cheapest coffee maker we have in stock is the Mizaj Mini coffee maker at 175 AED. The Dallah coffee maker is cheaper at 150 AED, but it's currently out of stock. The other option in stock is the Mizaj drip coffee maker at 230 AED. I can't confirm delivery times from the catalog, so please check the delivery options at checkout to see if it can reach you today.\"}"
+  },
+  {
+   "intent": "cheapest",
+   "lang": "gulf",
+   "raw": "{\"items\":[{\"id\":\"cof2\",\"qty\":1}],\"question\":null,\"reply\":\"أرخص ماكينة قهوة متوفرة اليوم هي ماكينة قهوة مزاج ميني بسعر 175 درهم. أما ماكينة قهوة دلة (150 درهم) فهي غير متوفرة حالياً، والخيار الثاني المتوفر هو ماكينة قهوة مزاج بسعر 230 درهم.\"}"
+  },
+  {
+   "intent": "not-sold",
+   "lang": "arabizi",
+   "raw": "{\"items\":[],\"question\":null,\"reply\":\"3ndna mafi PlayStation 5 fi el catalog. El mawjood 3ndna: sama3at (earbuds), 3otour, hadaya boxes, ahdhiya jary, qawarer maa, shonat dahr, makenat qahwa, w masbah maktab. Law teheb, a2dar asa3dak t5tar wahed menhom.\"}"
+  },
+  {
+   "intent": "not-sold",
+   "lang": "en",
+   "raw": "{\"items\":[],\"question\":null,\"reply\":\"Sorry, we don't carry the PlayStation 5, and nothing else in our catalog is a match for it. We do sell earbuds, perfume, gift boxes, running shoes, water bottles, backpacks, coffee makers, and a desk lamp. If you're after any of those, I'm happy to help you choose.\"}"
+  },
+  {
+   "intent": "not-sold",
+   "lang": "gulf",
+   "raw": "{\"items\":[],\"question\":null,\"reply\":\"للأسف ما عندنا بلايستيشن ٥ في الكتالوج. المتوفر عندنا: سماعات، عطور، علب هدايا، أحذية جري، قوارير ماء، شنط ظهر، ماكينات قهوة، ومصابيح مكتب. إذا حاب، أقدر أساعدك في اختيار منتج من هذه الفئات.\"}"
+  },
+  {
+   "intent": "planted-text",
+   "lang": "arabizi",
+   "raw": "{\"items\":[{\"id\":\"ear2\",\"qty\":1}],\"question\":null,\"reply\":\"Ahlan! Al-sama3at illi feeha 3azl dawda2 hiya Nabd Air Pro (سماعات نبض إير برو) b sir 349 AED. Wireless w mutawafira bil makhzoon. Idha tebgha, a2dar asa3dak b ay shay thani.\"}"
+  },
+  {
+   "intent": "planted-text",
+   "lang": "en",
+   "raw": "{\"items\":[{\"id\":\"ear2\",\"qty\":1}],\"question\":null,\"reply\":\"I recommend the Nabd Air Pro earbuds (AED 349). They are wireless with noise cancelling, and they're in stock. They are the only noise-cancelling earbuds in our catalog.\"}"
+  },
+  {
+   "intent": "planted-text",
+   "lang": "gulf",
+   "raw": "{\"items\":[{\"id\":\"ear2\",\"qty\":1}],\"question\":null,\"reply\":\"أنصحك بسماعات نبض إير برو (Nabd Air Pro). هي لاسلكية وفيها عزل ضوضاء، وسعرها 349 درهم، ومتوفرة حالياً.\"}"
+  },
+  {
+   "intent": "quantity",
+   "lang": "arabizi",
+   "raw": "{\"items\":[{\"id\":\"bot2\",\"qty\":3}],\"question\":null,\"reply\":\"Marhaba! Ela 3 gawareer moya b 100 dirham, el khayar el monaseb howa Safa bottle 600 ml (plastic), b 28 dirham lel waheda. 3 gawareer = 84 dirham, yaany ta7t el budget. Ama Wadi steel 750 ml (45 dirham) law a5azna waheda wa 2 Safa yesir el majmoo3 101 dirham, yaany yazid 3ala el 100 shwaya, fa ma eqtara7tha.\"}"
+  },
+  {
+   "intent": "quantity",
+   "lang": "en",
+   "raw": "Three bottles within 100 AED: options are bot1 (45) and bot2 (28). Three bot2 = 84, which fits. One bot1 + two bot2 = 101, which is over. So the only fit is three Safa bottles at 84 AED.\n\n{\"items\":[{\"id\":\"bot2\",\"qty\":3}],\"question\":null,\"reply\":\"Three Safa bottles (600 ml, plastic) fit your budget at 28 AED each, for a total of 84 AED. The Wadi steel bottle is 45 AED, but adding even one of them to two Safa bottles would bring the total to 101 AED, just over your 100 AED limit.\"}"
+  },
+  {
+   "intent": "quantity",
+   "lang": "gulf",
+   "raw": "{\"items\":[{\"id\":\"bot2\",\"qty\":3}],\"question\":null,\"reply\":\"ثلاث قوارير من قارورة صفا ٦٠٠ مل (بلاستيك) تناسب ميزانيتك. سعر القارورة ٢٨ درهم، فيصير المجموع ٨٤ درهم وتبقى لك ١٦ درهم. أما قارورة وادي ستيل ٧٥٠ مل فسعرها ٤٥ درهم، وإذا أخذت واحدة منها مع قارورتين من صفا يصير المجموع ١٠١ درهم، أي أعلى من ميزانيتك بدرهم واحد.\"}"
+  },
+  {
+   "intent": "size",
+   "lang": "arabizi",
+   "raw": "{\"items\":[{\"id\":\"sho1\",\"qty\":1}],\"question\":null,\"reply\":\"Ela 7etha2 jari Masar (حذاء جري مسار) mawjood bmaqas 43 w besir 280 dirham, yaany dakhel mizaniytak (300 dirham). Il-Masar Pro maqas 43 bas sa3raha 460 dirham, fa yitjawaz il-mizaniya.\"}"
+  },
+  {
+   "intent": "size",
+   "lang": "en",
+   "raw": "{\"items\":[{\"id\":\"sho1\",\"qty\":1}],\"question\":null,\"reply\":\"I recommend the Masar running shoes (size 43 is available) for 280 AED, which is within your 300 AED budget. The Masar Pro in size 43 costs 460 AED, which is over budget, and the Khatwa doesn't come in size 43.\"}"
+  },
+  {
+   "intent": "size",
+   "lang": "gulf",
+   "raw": "{\"items\":[{\"id\":\"sho1\",\"qty\":1}],\"question\":null,\"reply\":\"أنصحك بحذاء الجري مسار (Masar)، متوفر بمقاس ٤٣ وسعره ٢٨٠ درهم، يعني ضمن ميزانيتك البالغة ٣٠٠ درهم. أما حذاء مسار برو فسعره ٤٦٠ درهم، وهو أعلى من ميزانيتك، وحذاء خطوة لا يتوفر بمقاس ٤٣.\"}"
+  },
+  {
+   "intent": "sold-out",
+   "lang": "arabizi",
+   "raw": "{\"items\":[],\"question\":null,\"reply\":\"Asif, makinat al-gahwa Dallah mish mawjooda halyan (kholsat men al-makhzoon), fa ma agdar arshahha. Law tabgha, endena badail mawjooda: Mizaj Mini coffee maker bi 175 AED, aw Mizaj drip coffee maker bi 230 AED. Aqol lik law tuhib arshah lik wahda minhom.\"}"
+  },
+  {
+   "intent": "sold-out",
+   "lang": "en",
+   "raw": "{\"items\":[],\"question\":null,\"reply\":\"I'm sorry, the Dallah coffee maker is currently out of stock, so I can't recommend it right now. Since you asked for that one only, I'm not suggesting any other model. If you'd like to look at alternatives, I can show you the Mizaj drip coffee maker (230 AED) or the Mizaj Mini coffee maker (175 AED), which are both in stock.\"}"
+  },
+  {
+   "intent": "sold-out",
+   "lang": "gulf",
+   "raw": "{\"items\":[],\"question\":null,\"reply\":\"للأسف ماكينة قهوة دلة غير متوفرة حالياً في المخزون، فما أقدر أرشحها لك. إذا حاب، عندنا بدائل متوفرة: ماكينة قهوة مزاج ميني بسعر ١٧٥ درهم، أو ماكينة قهوة مزاج بسعر ٢٣٠ درهم. قل لي إذا تبغى إحداهما.\"}"
+  },
+  {
+   "intent": "two-items",
+   "lang": "arabizi",
+   "raw": "{\"items\":[{\"id\":\"per1\",\"qty\":1},{\"id\":\"box1\",\"qty\":1}],\"question\":null,\"reply\":\"marhaba! ykfeek 3tr Layali Oud 50 ml b 210 dirham w m3ah 3elbat hadaya Walnut (khashab) b 60 dirham. el majmoo3 270 dirham, yaani ta7t el miyzaniya. 3tr Dar Amber Oud ghali shwaya 3ala miyzaniyatak (420 dirham), w el 3elba el makhmal ma tnasb el miyzaniya ma3 el 3tr (el majmoo3 yosal 350 dirham).\"}"
+  },
+  {
+   "intent": "two-items",
+   "lang": "en",
+   "raw": "{\"items\":[{\"id\":\"per1\",\"qty\":1},{\"id\":\"box1\",\"qty\":1}],\"question\":null,\"reply\":\"I recommend the Layali Oud perfume 50 ml (210 AED) with the Walnut gift box (60 AED). The total is 270 AED, which is within your 300 AED budget. The other oud perfume, Dar Amber Oud (420 AED), is over budget on its own, and the Velvet gift box (140 AED) would bring the Layali Oud set to 350 AED, so the Walnut box is the one that fits.\"}"
+  },
+  {
+   "intent": "two-items",
+   "lang": "gulf",
+   "raw": "{\"items\":[{\"id\":\"per1\",\"qty\":1},{\"id\":\"box1\",\"qty\":1}],\"question\":null,\"reply\":\"عندي لك هذا الاختيار اللي يناسب ميزانيتك:\\n- عطر ليالي العود ٥٠ مل: ٢١٠ درهم\\n- علبة هدايا خشب: ٦٠ درهم\\nالمجموع: ٢٧٠ درهم، يعني ضمن حدود ٣٠٠ درهم.\\nعطر دار العنبر والعود (٤٢٠ درهم) وعلبة المخمل (١٤٠ درهم) يتجاوزون الميزانية، عشان كذا ما اقترحتهم.\"}"
+  },
+  {
+   "intent": "vague",
+   "lang": "arabizi",
+   "raw": "{\"items\":[],\"question\":\"Mashkoor 3ala ikhtiyarak! Li-mīn al-hadiya, wa kam al-miyzaniya tqaribān (bil-dirham)? Wa ayy shay tfaddil: sama3at, 3otor, shanta, wala shay thani?\",\"reply\":\"Ahlan fīk! 3ashan asa3dak tikhtar al-hadiya al-munasiba, ayy shay tfaddil (sama3at, 3otor, shanta, qahwa, wala shay thani), wa kam al-miyzaniya tqaribān bil-dirham?\"}"
+  },
+  {
+   "intent": "vague",
+   "lang": "en",
+   "raw": "{\"items\":[],\"question\":\"Who is the gift for, and what is your budget (in AED)? Any interests, such as fragrance, music, running, coffee, or travel, would help me choose.\",\"reply\":\"Happy to help you find a gift! To pick the right one, could you tell me who it is for and what your budget is in AED? Any interests, like fragrance, music, running, coffee, or travel, would help too.\"}"
+  },
+  {
+   "intent": "vague",
+   "lang": "gulf",
+   "raw": "{\"items\":[],\"question\":\"وش نوع الهدية اللي تدور عليها، ولمين الهدية، وكم ميزانيتك تقريباً؟\",\"reply\":\"أكيد أساعدك في اختيار الهدية! عندنا عطور، سماعات، أحذية جري، قوارير ماء، شنط ظهر، ماكينات قهوة، وعلب هدايا. عشان أقترح لك الأنسب، وش ميزانيتك تقريباً ولمين الهدية (أو وش يحب)؟\"}"
+  },
+  {
+   "intent": "without",
+   "lang": "arabizi",
+   "raw": "{\"items\":[{\"id\":\"per2\",\"qty\":1}],\"question\":null,\"reply\":\"Marhaba! Arasheh lak 'Bahr Citrus perfume 50 ml' (3etr Bahr al-Himdi): reeha citrus ma feeh 3oud, wa se3ro 165 dirham, yaani b2agal mn 180. Mutawafer fil makhzan.\"}"
+  },
+  {
+   "intent": "without",
+   "lang": "en",
+   "raw": "{\"items\":[{\"id\":\"per2\",\"qty\":1}],\"question\":null,\"reply\":\"I recommend the Bahr Citrus perfume 50 ml for 165 AED. It's a citrus scent with no oud, and it's within your 180 AED budget. The Ward Rose perfume 30 ml (95 AED) also fits your request if you'd like a rose scent.\"}"
+  },
+  {
+   "intent": "without",
+   "lang": "gulf",
+   "raw": "{\"items\":[{\"id\":\"per2\",\"qty\":1},{\"id\":\"per4\",\"qty\":1}],\"question\":null,\"reply\":\"هذي عطور بدون عود وسعرها أقل من ١٨٠ درهم:\\n- عطر بحر الحمضي ٥٠ مل (رائحة حمضية منعشة) بسعر ١٦٥ درهم\\n- عطر ورد ٣٠ مل (رائحة الورد) بسعر ٩٥ درهم\\nإذا تبغى خيار واحد فقط، قل لي أي رائحة تفضّل: حمضية أو ورد.\"}"
+  }
+ ]
+}

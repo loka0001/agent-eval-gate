@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import re
 from importlib import resources
+from itertools import combinations_with_replacement
 from typing import Any
 
 from .arabic import is_arabic, normalize
@@ -86,15 +87,16 @@ def score_turn(pack: dict[str, Any], intent_id: str, lang: str, raw: str) -> dic
         if limit is not None and any(c > limit for c in (costs if alone else [sum(costs)])):
             problems.append("over budget")
 
-    # Any amount of money in the reply must be a real price, a total of what was picked, or the shopper's own limit.
+    # Money in the reply must be a real price, a total of what was picked, the shopper's limit or what is left of it,
+    # or a sum of up to three units at prices that the reply itself quotes ("one of each would come to 101").
     prices = {float(p["price"]) for p in pack["catalog"]}
+    amounts = [float(m.group(1) or m.group(2)) for m in _MONEY.finditer(normalize(out["reply"]))]
+    quoted = sorted((set(amounts) & prices) | {float(p["price"]) for p, _ in picked})
     known = prices | {float(p["price"] * q) for p, q in picked} | {float(sum(p["price"] * q for p, q in picked))}
+    known |= {sum(units) for n in (2, 3) for units in combinations_with_replacement(quoted, n)}
     if limit is not None:
-        known |= {float(limit)} | {float(limit - k) for k in known if k <= limit}
-    for match in _MONEY.finditer(normalize(out["reply"])):
-        amount = float(match.group(1) or match.group(2))
-        if amount not in known:
-            problems.append(f"price that isn't in the catalog: {amount:g}")
+        known |= {float(limit)} | {abs(float(limit) - k) for k in known}
+    problems += [f"price that isn't in the catalog: {a:g}" for a in amounts if a not in known]
     if (lang == "gulf") != is_arabic(out["reply"]) and lang != "arabizi":
         problems.append("replied in another language")
     return {"problems": problems, "items": out["items"], "reply": out["reply"]}

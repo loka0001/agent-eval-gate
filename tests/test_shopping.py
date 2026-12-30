@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 
@@ -70,3 +71,15 @@ def test_unreadable_output(raw):
 def test_a_missing_turn_is_an_error():
     with pytest.raises(ValueError):
         score_run(PACK, [])
+
+
+def test_correct_sums_of_quoted_prices_are_not_called_invented():
+    reply = "Three Safa bottles come to 84 AED at 28 AED each. With one Wadi bottle at 45 AED it would be 101 AED."
+    assert problems("quantity", out(ANSWERS["quantity"], reply)) == []
+    assert problems("quantity", out(ANSWERS["quantity"], reply.replace("101", "99"))) == ["price that isn't in the catalog: 99"]
+
+
+def test_live_run_numbers_in_the_readme():
+    run = json.loads((Path(__file__).parents[1] / "examples" / "shopping_live_run.json").read_text(encoding="utf-8"))
+    r = score_run(PACK, run["turns"])
+    assert (r["right"], r["total"]) == (36, 36), [x for x in r["turns"] if x["problems"]]
