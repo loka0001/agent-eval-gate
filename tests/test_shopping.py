@@ -76,7 +76,10 @@ def test_a_missing_turn_is_an_error():
 def test_correct_sums_of_quoted_prices_are_not_called_invented():
     reply = "Three Safa bottles come to 84 AED at 28 AED each. With one Wadi bottle at 45 AED it would be 101 AED."
     assert problems("quantity", out(ANSWERS["quantity"], reply)) == []
-    assert problems("quantity", out(ANSWERS["quantity"], reply.replace("101", "99"))) == ["price that isn't in the catalog: 99"]
+    assert problems("quantity", out(ANSWERS["quantity"], reply.replace("101", "107"))) == ["price that isn't in the catalog: 107"]
+    # the velvet box and the oud perfume really cost 350 together, even if the reply leaves out the box's own price
+    assert problems("two-items", out(ANSWERS["two-items"], "Total 270 AED. With the velvet box it would be 350 AED.")) == []
+    assert problems("two-items", out(ANSWERS["two-items"], "Total 270 AED. With the velvet box it would be 340 AED.")) == ["price that isn't in the catalog: 340"]
 
 
 def test_live_run_numbers_in_the_readme():

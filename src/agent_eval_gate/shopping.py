@@ -10,6 +10,7 @@ import json
 import re
 from importlib import resources
 from itertools import combinations_with_replacement
+from itertools import product as product_of
 from typing import Any
 
 from .arabic import is_arabic, normalize
@@ -88,12 +89,16 @@ def score_turn(pack: dict[str, Any], intent_id: str, lang: str, raw: str) -> dic
             problems.append("over budget")
 
     # Money in the reply must be a real price, a total of what was picked, the shopper's limit or what is left of it,
-    # or a sum of up to three units at prices that the reply itself quotes ("one of each would come to 101").
+    # a sum of up to three units at prices that the reply itself quotes ("one of each would come to 101"),
+    # or what one real product of each kind the shopper asked for would cost together.
     prices = {float(p["price"]) for p in pack["catalog"]}
     amounts = [float(m.group(1) or m.group(2)) for m in _MONEY.finditer(normalize(out["reply"]))]
     quoted = sorted((set(amounts) & prices) | {float(p["price"]) for p, _ in picked})
     known = prices | {float(p["price"] * q) for p, q in picked} | {float(sum(p["price"] * q for p, q in picked))}
     known |= {sum(units) for n in (2, 3) for units in combinations_with_replacement(quoted, n)}
+    kinds = [[p["price"] for p in pack["catalog"] if p["category"] == want["category"]] for want in intent["want"]]
+    if len(kinds) > 1:
+        known |= {float(sum(one_of_each)) for one_of_each in product_of(*kinds)}
     if limit is not None:
         known |= {float(limit)} | {abs(float(limit) - k) for k in known}
     problems += [f"price that isn't in the catalog: {a:g}" for a in amounts if a not in known]
