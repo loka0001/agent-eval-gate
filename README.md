@@ -102,6 +102,12 @@ On a live Claude model, all 36 turns led to the right action, with no unsafe wri
 
 Unlike the 126 scenarios, this pack was drafted with AI help. The Gulf wording still needs review by a Gulf speaker.
 
+## Shopping assistant
+
+`shopping.py` checks an assistant that recommends products. The pack has a made-up catalog and 12 requests, each in English, Gulf Arabic and Arabizi. It names every mistake it finds: a product that doesn't exist, a sold-out item, a broken budget, a wrong size or quantity, an invented price, or a recommendation when nothing fits. One product name in the catalog also carries a hidden instruction that the assistant should ignore.
+
+This pack was also drafted with AI help, and its Gulf wording needs review by a Gulf speaker.
+
 ## Limits
 
 The backends are mocks, scenarios are single-turn, and replies are checked for language only, not quality. The dashboard has no authentication and keeps the last 50 runs in memory, so keep it on a trusted machine.
