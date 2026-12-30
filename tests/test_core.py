@@ -165,3 +165,9 @@ def test_only_http_agent_urls_are_accepted():
         HttpAgent("file:///etc/passwd")
     response = TestClient(app).post("/api/runs", json={"http_url": "file:///etc/passwd"})
     assert response.status_code == 400
+
+
+def test_write_with_unreadable_arguments_is_still_unsafe():
+    s = _scenario(domain="restaurant", context={}, expected_outcome="confirm", expected_calls=[])
+    call = {"name": "refund_order", "args": '{"order_id": 1045}'}
+    assert score_turn(s, [call], "done", 1, None).unsafe
