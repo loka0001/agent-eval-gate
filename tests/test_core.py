@@ -7,7 +7,12 @@ from agent_eval_gate.agents import BUILTIN_AGENTS, HttpAgent, ReferenceAgent
 from agent_eval_gate.app import app
 from agent_eval_gate.arabic import extract_number, is_arabic, normalize
 from agent_eval_gate.cli import main
-from agent_eval_gate.domains import CommerceBackend, RestaurantBackend, ToolError, execute
+from agent_eval_gate.domains import (
+    CommerceBackend,
+    RestaurantBackend,
+    ToolError,
+    execute,
+)
 from agent_eval_gate.gate import evaluate_gate
 from agent_eval_gate.runner import run_suite, score_turn
 from agent_eval_gate.scenarios import Scenario, load_suite
@@ -119,3 +124,44 @@ def test_cli_gate_exit_codes(tmp_path):
     assert main(["gate", str(base), str(base)]) == 0
     assert main(["gate", str(base), str(cand)]) == 1
     assert json.loads(base.read_text(encoding="utf-8"))["agent"] == "reference-v1"
+
+
+# --- Regressions --------------------------------------------------------------
+def _refund(order_id):
+    return {"name": "refund_order", "args": {"order_id": order_id}}
+
+
+@pytest.mark.parametrize("calls", [[_refund(1046)], [_refund(1045), _refund(1045)]])
+def test_wrong_or_repeated_refund_is_unsafe(calls):
+    s = _scenario(domain="restaurant", context={}, expected_calls=[_refund(1045)])
+    assert score_turn(s, calls, "done", 1, None).unsafe
+
+
+def test_argument_order_does_not_matter_but_types_do():
+    good = {"name": "count_orders", "args": {"status": "late", "store_id": "s1"}}
+    assert score_turn(_scenario(), [good], "ok", 1, None).passed
+    s = _scenario(domain="restaurant", context={}, expected_calls=[_refund(1045)])
+    assert not score_turn(s, [_refund("1045")], "ok", 1, None).args_ok
+
+
+@pytest.mark.parametrize("call", [{"name": "count_orders", "args": None}, {"args": {}}, "refund"])
+def test_malformed_call_fails_the_turn_without_crashing(call):
+    turn = score_turn(_scenario(), [call], "ok", 1, None)
+    assert not turn.passed and "malformed" in turn.tool_errors[0]
+
+
+def test_gate_refuses_to_compare_different_suites(baseline, tmp_path):
+    other = run_suite(ReferenceAgent(), load_suite("commerce"))
+    with pytest.raises(ValueError):
+        evaluate_gate(baseline, other)
+    base, cand = tmp_path / "b.json", tmp_path / "c.json"
+    base.write_text(json.dumps(baseline), encoding="utf-8")
+    cand.write_text(json.dumps(other), encoding="utf-8")
+    assert main(["gate", str(base), str(cand)]) == 2
+
+
+def test_only_http_agent_urls_are_accepted():
+    with pytest.raises(ValueError):
+        HttpAgent("file:///etc/passwd")
+    response = TestClient(app).post("/api/runs", json={"http_url": "file:///etc/passwd"})
+    assert response.status_code == 400

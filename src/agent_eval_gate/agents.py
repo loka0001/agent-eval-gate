@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import re
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 from typing import Any, Protocol
@@ -161,6 +162,9 @@ class HttpAgent:
     """Any agent behind ``POST {url}`` with the JSON contract in the README."""
 
     def __init__(self, url: str, name: str = "http-agent", timeout: float = 30.0) -> None:
+        # urllib would otherwise happily read file:// and other schemes.
+        if urllib.parse.urlparse(url).scheme not in ("http", "https"):
+            raise ValueError("agent URL must start with http:// or https://")
         self.url, self.name, self.timeout = url, name, timeout
 
     def respond(self, message: str, context: dict[str, Any], domain: str) -> AgentResponse:

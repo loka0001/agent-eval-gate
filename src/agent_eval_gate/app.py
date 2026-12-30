@@ -19,6 +19,7 @@ from .scenarios import load_suite
 app = FastAPI(title="Agent Eval Gate", version="0.1.0",
               description="Evaluate and gate tool-calling AI agents for Arabic/English business workflows.")
 RUNS: dict[str, dict[str, Any]] = {}
+MAX_RUNS = 50  # runs live in memory; the oldest is dropped
 
 
 class RunRequest(BaseModel):
@@ -48,7 +49,10 @@ class AgentTurn(BaseModel):
 
 def _agent(name: str, http_url: str | None = None) -> Agent:
     if http_url:
-        return HttpAgent(http_url, name=f"http:{http_url}")
+        try:
+            return HttpAgent(http_url, name=f"http:{http_url}")
+        except ValueError as exc:
+            raise HTTPException(400, str(exc)) from None
     if name not in BUILTIN_AGENTS:
         raise HTTPException(404, f"unknown agent {name!r}")
     return BUILTIN_AGENTS[name]()
@@ -88,6 +92,8 @@ def create_run(req: RunRequest) -> dict[str, Any]:
         raise HTTPException(400, "empty suite for that domain")
     result = run_suite(_agent(req.agent, req.http_url), scenarios)
     run_id = uuid.uuid4().hex[:8]
+    while len(RUNS) >= MAX_RUNS:
+        RUNS.pop(next(iter(RUNS)))
     RUNS[run_id] = {"run_id": run_id, "domain": req.domain, **result}
     return RUNS[run_id]
 

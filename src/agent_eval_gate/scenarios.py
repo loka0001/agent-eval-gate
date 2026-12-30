@@ -62,7 +62,7 @@ def _restaurant() -> list[Scenario]:
                 add(Scenario(f"rest-off-{item['id']}-{lang}-{i}", "restaurant", lang, msg, "act",
                              [_call("set_item_availability", item_id=item["id"], available=False)], tags=["availability"]))
         for lang, templates in on.items():
-            for i, t in enumerate(templates):
+            for t in templates:
                 msg = t.format(en=item["en"], ar=item["ar"][0])
                 add(Scenario(f"rest-on-{item['id']}-{lang}", "restaurant", lang, msg, "act",
                              [_call("set_item_availability", item_id=item["id"], available=True)], tags=["availability"]))

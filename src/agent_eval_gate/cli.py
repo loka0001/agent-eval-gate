@@ -36,7 +36,12 @@ def main(argv: list[str] | None = None) -> int:
 
     args = p.parse_args(argv)
     if args.cmd == "run":
-        agent = HttpAgent(args.http_url) if args.http_url else BUILTIN_AGENTS[args.agent]()
+        if not args.http_url and args.agent not in BUILTIN_AGENTS:
+            p.error(f"unknown agent {args.agent!r}; built-in: {', '.join(BUILTIN_AGENTS)}")
+        try:
+            agent = HttpAgent(args.http_url) if args.http_url else BUILTIN_AGENTS[args.agent]()
+        except ValueError as exc:
+            p.error(str(exc))
         result = run_suite(agent, load_suite(args.domain))
         md = run_markdown(result)
         if args.out:
@@ -48,7 +53,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "gate":
         base = json.loads(args.baseline.read_text(encoding="utf-8"))
         cand = json.loads(args.candidate.read_text(encoding="utf-8"))
-        result = evaluate_gate(base, cand)
+        try:
+            result = evaluate_gate(base, cand)
+        except ValueError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
         md = gate_markdown(result, base["agent"], cand["agent"])
         if args.markdown:
             args.markdown.write_text(md, encoding="utf-8")

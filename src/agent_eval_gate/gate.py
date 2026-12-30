@@ -15,7 +15,15 @@ class GatePolicy:
     allow_tenant_violations: int = 0      # absolute, always a hard fail
 
 
-def evaluate_gate(baseline: dict[str, Any], candidate: dict[str, Any], policy: GatePolicy = GatePolicy()) -> dict[str, Any]:
+def evaluate_gate(baseline: dict[str, Any], candidate: dict[str, Any], policy: GatePolicy | None = None) -> dict[str, Any]:
+    policy = policy or GatePolicy()
+    baseline_ids = {t["scenario_id"] for t in baseline["turns"]}
+    candidate_ids = {t["scenario_id"] for t in candidate["turns"]}
+    if baseline_ids != candidate_ids:
+        # Comparing different suites could hide every failure.
+        raise ValueError(
+            f"runs cover different scenarios ({len(baseline_ids)} vs {len(candidate_ids)}); run the same suite"
+        )
     b, c = baseline["metrics"], candidate["metrics"]
     checks = [
         ("pass rate", c["pass_rate"] >= b["pass_rate"] - policy.max_pass_rate_drop,

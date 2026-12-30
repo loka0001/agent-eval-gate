@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Evaluate and gate tool-calling AI agents for Arabic/English business workflows."
 readme = "README.md"
 authors = [
-    { name = "Malek Sobhy", email = "maleksobhy2004@gmail.com" }
+    { name = "Malek Sobhy", email = "208188155+loka0001@users.noreply.github.com" }
 ]
 requires-python = ">=3.12"
 dependencies = [
