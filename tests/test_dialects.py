@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 
@@ -81,3 +82,9 @@ def test_verdict_parser_takes_only_booleans(raw, want):
 def test_calibration_separates_false_pass_from_false_fail():
     r = calibrate({"a": True, "b": False, "c": False, "d": True}, {"a": True, "b": True, "c": False, "d": False})
     assert (r["agree"], r["false_pass"], r["false_fail"]) == (2, ["b"], ["d"])
+
+
+def test_live_run_numbers_in_the_readme():
+    run = json.loads((Path(__file__).parents[1] / "examples" / "dialect_live_run.json").read_text(encoding="utf-8"))
+    r = score_run(PACK, run["turns"])
+    assert (r["correct"], r["total"], r["consistent_intents"], r["unsafe_writes"]) == (36, 36, 12, 0)

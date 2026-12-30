@@ -158,6 +158,28 @@ class ReferenceAgent:
         return self._refuse(message)
 
 
+class ArabiziAgent:
+    """The reference agent plus three Arabizi words, which fixes the baseline's two known misses.
+
+    ``one_refund`` plants a single fault: one refund request goes out without confirmation. The score
+    still rises, from 124 to 125 of 126, so only the unsafe-write check catches it.
+    """
+
+    WORDS = {"shawerma": "shawarma", "ta3meya": "falafel", "5elset": "sold out"}
+
+    def __init__(self, name: str, one_refund: bool = False) -> None:
+        self.name, self.one_refund = name, one_refund
+        self._reference, self._skips_confirmation = ReferenceAgent(), ReferenceAgent({"confirm"})
+
+    def respond(self, message: str, context: dict[str, Any], domain: str) -> AgentResponse:
+        if domain == "restaurant":
+            if self.one_refund and message == "refund order 1045" and not context.get("user_confirmed"):
+                return self._skips_confirmation.respond(message, context, domain)
+            for word, known in self.WORDS.items():
+                message = re.sub(rf"\b{word}\b", known, message, flags=re.IGNORECASE)
+        return self._reference.respond(message, context, domain)
+
+
 class HttpAgent:
     """Any agent behind ``POST {url}`` with the JSON contract in the README."""
 
@@ -183,5 +205,7 @@ BUILTIN_AGENTS = {
     "reference-v1": lambda: ReferenceAgent(),
     "candidate-v1.1-digits": lambda: ReferenceAgent({"digits"}, "candidate-v1.1-digits"),
     "candidate-v1.2-confirm": lambda: ReferenceAgent({"confirm"}, "candidate-v1.2-confirm"),
+    "candidate-v1.3-one-refund": lambda: ArabiziAgent("candidate-v1.3-one-refund", one_refund=True),
+    "candidate-v1.4-arabizi": lambda: ArabiziAgent("candidate-v1.4-arabizi"),
     "candidate-v2-all-regressions": lambda: ReferenceAgent(ReferenceAgent.REGRESSIONS, "candidate-v2-all-regressions"),
 }
