@@ -147,6 +147,6 @@ flowchart LR
 ## Author
 
 **Malek Sobhy**: Backend & AI Engineer (Python, FastAPI, LangGraph, evals). Native Arabic speaker. Open to remote full-time roles.
-GitHub [@loka0001](https://github.com/loka0001) · [LinkedIn](https://linkedin.com/in/malek-m)
+GitHub [@loka0001](https://github.com/loka0001) · [LinkedIn](https://www.linkedin.com/in/malek-m-194684243/)
 
 License: MIT
